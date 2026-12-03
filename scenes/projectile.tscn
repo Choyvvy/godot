@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqqvuwfubexad"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_6aapk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gtdk"]
+albedo_color = Color(0.1585617, 0.15923837, 0.16557199, 1)
+metallic = 0.45
+metallic_specular = 0.53
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c8fcr"]
+
+[node name="projectile" type="RigidBody3D" unique_id=508965865]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mass = 15.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=252688831]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = SubResource("SphereMesh_6aapk")
+surface_material_override/0 = SubResource("StandardMaterial3D_3gtdk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1098025468]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_c8fcr")

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dwee5pqjnbk2x"]
+
+[ext_resource type="PackedScene" uid="uid://de82q2danik35" path="res://scenes/block.tscn" id="1_ibkli"]
+[ext_resource type="Script" uid="uid://nmdd3cplf4nb" path="res://scripts/camera.gd" id="1_qbsmt"]
+[ext_resource type="PackedScene" uid="uid://dw17ka7ph0nkh" path="res://scenes/blockHeavy.tscn" id="3_cpr0p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57cxn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_twerl"]
+
+[node name="Root" type="Node3D" unique_id=1537768961]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=428668057]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
+disable_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1117897053]
+shape = SubResource("BoxShape3D_57cxn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=620361063]
+transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
+mesh = SubResource("BoxMesh_twerl")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=74307205]
+transform = Transform3D(0.25700146, 0.7689727, -0.5853471, -0.30913937, 0.63928163, 0.7040965, 0.9156326, 1.6274123e-08, 0.40201604, -8.734255, 17.443617, -2.239356)
+
+[node name="Tower" type="Node" parent="." unique_id=1104455680]
+
+[node name="Block" parent="Tower" unique_id=892937792 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.5, -0.501)
+
+[node name="Block2" parent="Tower" unique_id=893291753 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.5, 0.499)
+
+[node name="Block3" parent="Tower" unique_id=1419141244 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.5, -0.501)
+
+[node name="Block4" parent="Tower" unique_id=1438678829 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.5, 0.499)
+
+[node name="Block5" parent="Tower" unique_id=1972556409 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.5, -0.501)
+
+[node name="Block6" parent="Tower" unique_id=1125330115 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.5, 0.499)
+
+[node name="Block7" parent="Tower" unique_id=1478567288 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.5, -0.501)
+
+[node name="Block8" parent="Tower" unique_id=2126276479 instance=ExtResource("1_ibkli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.5, 0.499)
+
+[node name="BlockHeavy" parent="Tower" unique_id=1643173946 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, -0.5)
+
+[node name="BlockHeavy2" parent="Tower" unique_id=274950233 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+
+[node name="BlockHeavy3" parent="Tower" unique_id=1324776523 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, -0.5)
+
+[node name="BlockHeavy4" parent="Tower" unique_id=593169635 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, 0.5)
+
+[node name="BlockHeavy5" parent="Tower" unique_id=1145099390 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, -0.5)
+
+[node name="BlockHeavy6" parent="Tower" unique_id=1542012475 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, 0.5)
+
+[node name="BlockHeavy7" parent="Tower" unique_id=1384469347 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5, -0.5)
+
+[node name="BlockHeavy8" parent="Tower" unique_id=548959264 instance=ExtResource("3_cpr0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5, 0.5)
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=96532398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1049436565]
+transform = Transform3D(1, 0, 0, 0, 0.8989361, 0.43807977, 0, -0.43807977, 0.8989361, 0, 0, 5)
+fov = 80.0
+script = ExtResource("1_qbsmt")
+rotation_speed = 0.005
+min_pitch = -35.0
+max_pitch = 40
+force = 550
