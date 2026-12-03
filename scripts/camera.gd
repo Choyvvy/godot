@@ -1,15 +1,21 @@
 extends Camera3D
 
+@onready var projectile_label: Label = %ProjectileLabel
+
+
 @export var rotation_speed := 0.01
 @export var min_pitch := -80.0
 @export var max_pitch := 80
 @export var zoom_speed := 1
 @export var min_zoom := 3
 @export var max_zoom := 15
-@export var force = 600;
+
 var pitch := 0.0
+const force = 700
 
 var projectile = preload("res://scenes/projectile.tscn")
+const max_projectiles = 3;
+var current_projectiles = max_projectiles;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,6 +28,15 @@ func _process(delta: float) -> void:
 		fire()
 		
 func fire():
+	
+	# end game if there are no projectiles left
+	if current_projectiles <= 0:
+		return
+	# substract one from projectiles 
+	current_projectiles -= 1
+	projectile_label.text = "Projectiles: " + str(current_projectiles)
+	
+	# Instantiate proejctile
 	var p = projectile.instantiate()
 	
 	# Add to scene

@@ -1,6 +1,7 @@
 extends RigidBody3D
 
 @export var fall_height := -1.0
+@export var score = 10
 
 var original_y = 0;
 
