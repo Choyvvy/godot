@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://787ls1vxaqcn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pk2ee"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v8hqn"]
+albedo_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cd6cj"]
+
+[node name="ImmovableBlock" type="Node3D" unique_id=1569172661]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1399266069]
+freeze = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1317290225]
+mesh = SubResource("BoxMesh_pk2ee")
+surface_material_override/0 = SubResource("StandardMaterial3D_v8hqn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1329071332]
+shape = SubResource("BoxShape3D_cd6cj")

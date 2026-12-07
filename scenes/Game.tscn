@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dwee5pqjnbk2x"]
 
 [ext_resource type="Script" uid="uid://lf1hx43idfsc" path="res://scripts/game_manager.gd" id="1_78awf"]
-[ext_resource type="PackedScene" uid="uid://de82q2danik35" path="res://scenes/block.tscn" id="1_ibkli"]
 [ext_resource type="Script" uid="uid://nmdd3cplf4nb" path="res://scripts/camera.gd" id="1_qbsmt"]
-[ext_resource type="PackedScene" uid="uid://t3h1q67umkae" path="res://scenes/goldblock.tscn" id="4_78awf"]
-[ext_resource type="PackedScene" uid="uid://bgafj3pgpcoem" path="res://scenes/immovable.tscn" id="5_s0nni"]
-[ext_resource type="PackedScene" uid="uid://crmnyoteq1s7" path="res://scenes/blockhurt.tscn" id="6_aug50"]
-[ext_resource type="PackedScene" uid="uid://dlaovicrw7exy" path="res://scenes/blockexplode.tscn" id="7_kiw3p"]
+[ext_resource type="PackedScene" uid="uid://b748j6gya2rsg" path="res://scenes/ExplosiveBlock.tscn" id="4_s0nni"]
+[ext_resource type="PackedScene" uid="uid://787ls1vxaqcn" path="res://scenes/ImmovableBlock.tscn" id="5_aug50"]
+[ext_resource type="PackedScene" uid="uid://b2bk15fhh71bq" path="res://scenes/YellowBlock.tscn" id="5_kiw3p"]
+[ext_resource type="PackedScene" uid="uid://dpgdkj0fh2sir" path="res://scenes/RedBlock.tscn" id="6_400sg"]
+[ext_resource type="PackedScene" uid="uid://buntrqmayj6ve" path="res://scenes/BlueBlock.tscn" id="7_400sg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_78awf"]
 font_size = 30
@@ -71,156 +71,132 @@ transform = Transform3D(0.25700146, 0.7689727, -0.5853471, -0.30913937, 0.639281
 
 [node name="Tower" type="Node" parent="." unique_id=1104455680]
 
-[node name="Block" parent="Tower" unique_id=892937792 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.0042787, 1)
+[node name="BlueBlock" parent="Tower" unique_id=259196109 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, -1)
 
-[node name="Block2" parent="Tower" unique_id=1425368635 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0042787, 1)
+[node name="BlueBlock2" parent="Tower" unique_id=12505316 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
 
-[node name="Block3" parent="Tower" unique_id=1608484282 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.0042787, 1)
+[node name="BlueBlock3" parent="Tower" unique_id=2054743635 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -1)
 
-[node name="Block4" parent="Tower" unique_id=1207831669 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.0042787, 0)
+[node name="BlueBlock4" parent="Tower" unique_id=486233692 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
 
-[node name="Block5" parent="Tower" unique_id=198701571 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0042787, 0)
+[node name="BlueBlock5" parent="Tower" unique_id=902902992 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Block6" parent="Tower" unique_id=1816385226 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.0042787, 0)
+[node name="BlueBlock6" parent="Tower" unique_id=131777141 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
 
-[node name="Block7" parent="Tower" unique_id=2072347737 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.0042787, -1)
+[node name="BlueBlock7" parent="Tower" unique_id=1667199608 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 1)
 
-[node name="Block8" parent="Tower" unique_id=1753073950 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0042787, -1)
+[node name="BlueBlock8" parent="Tower" unique_id=863661061 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
 
-[node name="Block9" parent="Tower" unique_id=619743773 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.0042787, -1)
+[node name="BlueBlock9" parent="Tower" unique_id=1889818544 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1)
 
-[node name="Block10" parent="Tower" unique_id=979101899 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.0042787, 1)
+[node name="BlueBlock10" parent="Tower" unique_id=1992220584 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -1)
 
-[node name="Block11" parent="Tower" unique_id=359392847 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0042787, 1)
+[node name="BlueBlock11" parent="Tower" unique_id=1516645064 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -1)
 
-[node name="Block12" parent="Tower" unique_id=1613052617 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.0042787, 1)
+[node name="BlueBlock12" parent="Tower" unique_id=658649701 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, -1)
 
-[node name="Block13" parent="Tower" unique_id=795457851 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.0042787, 0)
+[node name="BlueBlock13" parent="Tower" unique_id=450242763 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, 0)
 
-[node name="Block14" parent="Tower" unique_id=1438055967 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0042787, 0)
+[node name="BlueBlock14" parent="Tower" unique_id=1934038278 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="Block15" parent="Tower" unique_id=1674775925 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.0042787, 0)
+[node name="BlueBlock15" parent="Tower" unique_id=54876702 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 0)
 
-[node name="Block16" parent="Tower" unique_id=2022797032 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.0042787, -1)
+[node name="BlueBlock16" parent="Tower" unique_id=639680288 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, 1)
 
-[node name="Block17" parent="Tower" unique_id=1599331112 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0042787, -1)
+[node name="BlueBlock17" parent="Tower" unique_id=219411561 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1)
 
-[node name="Block18" parent="Tower" unique_id=1969431171 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.0042787, -1)
+[node name="BlueBlock18" parent="Tower" unique_id=833517813 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 1)
 
-[node name="Block19" parent="Tower" unique_id=62212237 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.0042787, 1)
+[node name="BlueBlock19" parent="Tower" unique_id=920633554 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3, -1)
 
-[node name="Block21" parent="Tower" unique_id=437250839 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.0042787, 1)
+[node name="BlueBlock20" parent="Tower" unique_id=1243947654 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -1)
 
-[node name="Block22" parent="Tower" unique_id=1622063192 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.0042787, 0)
+[node name="BlueBlock21" parent="Tower" unique_id=295359784 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, -1)
 
-[node name="Block23" parent="Tower" unique_id=1617267732 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0042787, 0)
+[node name="BlueBlock22" parent="Tower" unique_id=347617970 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3, 0)
 
-[node name="Block24" parent="Tower" unique_id=922508972 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.0042787, 0)
+[node name="BlueBlock23" parent="Tower" unique_id=858826755 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 
-[node name="Block25" parent="Tower" unique_id=309333770 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.0042787, -1)
+[node name="BlueBlock24" parent="Tower" unique_id=1370456010 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 0)
 
-[node name="Block26" parent="Tower" unique_id=1717916705 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0042787, -1)
+[node name="BlueBlock25" parent="Tower" unique_id=217687662 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3, 1)
 
-[node name="Block27" parent="Tower" unique_id=268672737 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.0042787, -1)
+[node name="BlueBlock26" parent="Tower" unique_id=82551216 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1)
 
-[node name="Block28" parent="Tower" unique_id=1477805373 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.0042787, 1)
+[node name="BlueBlock27" parent="Tower" unique_id=487456372 instance=ExtResource("7_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 1)
 
-[node name="Block29" parent="Tower" unique_id=2088098577 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0042787, 1)
+[node name="YellowBlock" parent="Tower" unique_id=44773214 instance=ExtResource("5_kiw3p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
 
-[node name="Block30" parent="Tower" unique_id=528029953 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.0042787, 1)
+[node name="RedBlock" parent="Tower" unique_id=969377324 instance=ExtResource("6_400sg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 0)
 
-[node name="Block31" parent="Tower" unique_id=439187498 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.0042787, 0)
-
-[node name="Block32" parent="Tower" unique_id=837311719 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0042787, 0)
-
-[node name="Block33" parent="Tower" unique_id=1184006400 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.0042787, 0)
-
-[node name="Block34" parent="Tower" unique_id=643227220 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.0042787, -1)
-
-[node name="Block35" parent="Tower" unique_id=286176470 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0042787, -1)
-
-[node name="Block36" parent="Tower" unique_id=1186702419 instance=ExtResource("1_ibkli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.0042787, -1)
-
-[node name="Block37" parent="Tower" unique_id=609019017 instance=ExtResource("4_78awf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, 0)
-
-[node name="Block38" parent="Tower" unique_id=791894682 instance=ExtResource("6_aug50")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.5, 0)
+[node name="ExplosiveBlock" parent="." unique_id=2050168764 instance=ExtResource("4_s0nni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027, 4, 0.034)
 
 [node name="Immovable" type="Node" parent="." unique_id=1904374216]
 
-[node name="Block" parent="Immovable" unique_id=779298794 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 0)
-
-[node name="Block2" parent="Immovable" unique_id=1965875579 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, 0)
-
-[node name="Block12" parent="Immovable" unique_id=1082909053 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 0)
-
-[node name="Block13" parent="Immovable" unique_id=17643542 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, 0)
-
-[node name="Block3" parent="Immovable" unique_id=2043664727 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
-
-[node name="Block4" parent="Immovable" unique_id=1104755186 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
-
-[node name="Block5" parent="Immovable" unique_id=1504631394 instance=ExtResource("5_s0nni")]
+[node name="ImmovableBlock" parent="Immovable" unique_id=1569172661 instance=ExtResource("5_aug50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
 
-[node name="Block6" parent="Immovable" unique_id=58711182 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+[node name="ImmovableBlock2" parent="Immovable" unique_id=274844861 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
-[node name="Block7" parent="Immovable" unique_id=466373855 instance=ExtResource("5_s0nni")]
+[node name="ImmovableBlock3" parent="Immovable" unique_id=2070393714 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
 
-[node name="Block8" parent="Immovable" unique_id=1809253528 instance=ExtResource("5_s0nni")]
+[node name="ImmovableBlock4" parent="Immovable" unique_id=761767775 instance=ExtResource("5_aug50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
 
-[node name="Block9" parent="Immovable" unique_id=835442830 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+[node name="ImmovableBlock10" parent="Immovable" unique_id=980847708 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
 
-[node name="Block10" parent="Immovable" unique_id=1686659564 instance=ExtResource("5_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+[node name="ImmovableBlock11" parent="Immovable" unique_id=339440352 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 0)
 
-[node name="Block11" parent="Immovable" unique_id=415670412 instance=ExtResource("5_s0nni")]
+[node name="ImmovableBlock5" parent="Immovable" unique_id=935172209 instance=ExtResource("5_aug50")]
+
+[node name="ImmovableBlock6" parent="Immovable" unique_id=1521698442 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="ImmovableBlock12" parent="Immovable" unique_id=14470106 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="ImmovableBlock13" parent="Immovable" unique_id=505176248 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 0)
+
+[node name="ImmovableBlock7" parent="Immovable" unique_id=1690335510 instance=ExtResource("5_aug50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
 
-[node name="Block" parent="." unique_id=506240090 instance=ExtResource("7_kiw3p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.004, 1)
+[node name="ImmovableBlock8" parent="Immovable" unique_id=866163218 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="ImmovableBlock9" parent="Immovable" unique_id=992685267 instance=ExtResource("5_aug50")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)

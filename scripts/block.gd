@@ -9,7 +9,7 @@ var original_y = 0;
 func _ready() -> void:
 	original_y = global_position.y
 	add_to_group("tower_blocks")
-	
+
 func has_fallen() -> bool:
 	# Has fallen a specified amount
 	var current_y = global_position.y;

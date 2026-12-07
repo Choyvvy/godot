@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b2bk15fhh71bq"]
+
+[ext_resource type="PackedScene" uid="uid://buntrqmayj6ve" path="res://scenes/BlueBlock.tscn" id="1_8y35d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o2uw8"]
+albedo_color = Color(0.5130699, 0.5062267, 0, 1)
+
+[node name="YellowBlock" unique_id=259196109 instance=ExtResource("1_8y35d")]
+
+[node name="RigidBody3D" parent="." index="0" unique_id=1295961763]
+score = 50
+
+[node name="MeshInstance3D" parent="RigidBody3D" index="0" unique_id=1349323540]
+surface_material_override/0 = SubResource("StandardMaterial3D_o2uw8")

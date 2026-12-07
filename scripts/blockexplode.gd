@@ -5,9 +5,13 @@ extends "res://scripts/block.gd"
 
 func _on_body_entered(body: Node) -> void:
 	print("Hit!")
+	explode()
+
+func _ready() -> void:
+	print("Explosion script ready")
 
 func explode() ->void:
-	
+	print("EXPLODE CALLED")
 	var space_state = get_world_3d().direct_space_state
 	
 	var query = PhysicsShapeQueryParameters3D.new()
