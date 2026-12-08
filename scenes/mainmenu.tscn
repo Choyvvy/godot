@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://6we1knc3pg0w"]
+
+[ext_resource type="Script" uid="uid://b65e6ltyl2sx5" path="res://scripts/main_window.gd" id="1_5mbse"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cd6cj"]
+font_size = 50
+
+[node name="Root" type="Node2D" unique_id=1873174764]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1002689076]
+
+[node name="MainWindow" type="ColorRect" parent="CanvasLayer" unique_id=1592194511]
+offset_left = 180.0
+offset_top = 68.0
+offset_right = 930.0
+offset_bottom = 568.0
+color = Color(0, 0.5803922, 0.52156866, 1)
+script = ExtResource("1_5mbse")
+
+[node name="ExitGameButton" type="Button" parent="CanvasLayer/MainWindow" unique_id=1745684667]
+layout_mode = 0
+offset_left = 313.0
+offset_top = 328.0
+offset_right = 428.0
+offset_bottom = 398.0
+text = "Exit game
+"
+
+[node name="Label" type="Label" parent="CanvasLayer/MainWindow" unique_id=979347260]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 72.0
+offset_right = 594.0
+offset_bottom = 152.0
+text = "Tower Game 3D"
+label_settings = SubResource("LabelSettings_cd6cj")
+
+[node name="Level1Button" type="Button" parent="CanvasLayer/MainWindow" unique_id=654322515]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 210.0
+offset_right = 269.0
+offset_bottom = 280.0
+text = "Level 1"
+
+[node name="TopScoreLabel" type="Label" parent="CanvasLayer/MainWindow/Level1Button" unique_id=1571129425]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 46.0
+offset_right = 112.0
+offset_bottom = 69.0
+text = "Top Score: 999"
+
+[node name="Level2Button" type="Button" parent="CanvasLayer/MainWindow" unique_id=415422477]
+layout_mode = 0
+offset_left = 483.0
+offset_top = 210.0
+offset_right = 598.0
+offset_bottom = 280.0
+text = "Level 2"
+
+[node name="TopScoreLabel" type="Label" parent="CanvasLayer/MainWindow/Level2Button" unique_id=1012163624]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 45.0
+offset_right = 111.0
+offset_bottom = 68.0
+text = "Top Score: 999"
+
+[connection signal="pressed" from="CanvasLayer/MainWindow/ExitGameButton" to="CanvasLayer/MainWindow" method="_on_exit_game_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainWindow/Level1Button" to="CanvasLayer/MainWindow" method="_on_level_1_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainWindow/Level2Button" to="CanvasLayer/MainWindow" method="_on_level_2_button_pressed"]

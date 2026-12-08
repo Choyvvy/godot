@@ -1,25 +1,22 @@
 [gd_scene format=3 uid="uid://b748j6gya2rsg"]
 
-[ext_resource type="Script" uid="uid://bla4tfmrjh3cy" path="res://scripts/blockexplode.gd" id="1_0wb3n"]
+[ext_resource type="PackedScene" uid="uid://buntrqmayj6ve" path="res://scenes/BlueBlock.tscn" id="1_0wb3n"]
+[ext_resource type="Script" uid="uid://bla4tfmrjh3cy" path="res://scripts/blockexplode.gd" id="2_llrru"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_pk2ee"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aug50"]
+albedo_color = Color(0.7874025, 0.4262719, 0.14673299, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v8hqn"]
-albedo_color = Color(0.99999994, 0.4547925, 0.108960666, 1)
+[node name="ExplosiveBlock" unique_id=259196109 instance=ExtResource("1_0wb3n")]
+script = ExtResource("2_llrru")
+explosion_radius = 5.0
+explosion_force = 200.0
+score = 0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_cd6cj"]
+[node name="RigidBody3D" parent="." index="0" unique_id=1295961763]
+contact_monitor = true
+max_contacts_reported = 10
 
-[node name="ExplosiveBlock" type="Node3D" unique_id=2050168764]
+[node name="MeshInstance3D" parent="RigidBody3D" index="0" unique_id=1349323540]
+surface_material_override/0 = SubResource("StandardMaterial3D_aug50")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=803260061]
-script = ExtResource("1_0wb3n")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1853578806]
-mesh = SubResource("BoxMesh_pk2ee")
-surface_material_override/0 = SubResource("StandardMaterial3D_v8hqn")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=460560060]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
-shape = SubResource("BoxShape3D_cd6cj")
-
-[connection signal="body_entered" from="RigidBody3D" to="RigidBody3D" method="_on_body_entered"]
+[connection signal="body_entered" from="RigidBody3D" to="." method="_on_rigid_body_3d_body_entered"]

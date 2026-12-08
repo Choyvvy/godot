@@ -3,12 +3,10 @@ extends "res://scripts/block.gd"
 @export var explosion_radius: float = 5.0
 @export var explosion_force: float = 200;
 
-func _on_body_entered(body: Node) -> void:
-	print("Hit!")
-	explode()
-
-func _ready() -> void:
-	print("Explosion script ready")
+func _on_rigid_body_3d_body_entered(target_body: Node) -> void:
+	if target_body.get_parent().is_in_group("projectiles"):
+		print("Hit!")
+		explode()
 
 func explode() ->void:
 	print("EXPLODE CALLED")
@@ -28,7 +26,6 @@ func explode() ->void:
 			continue
 			
 		if target_body is RigidBody3D:
-			# give force to rigitbody
 			var dir = target_body.global_position - global_position
 			var dist = max(dir.length(), 0.1)
 			
@@ -38,4 +35,5 @@ func explode() ->void:
 			target_body.apply_central_impulse(
 				dir.normalized() * strenght
 			)
-	
+			
+			queue_free()

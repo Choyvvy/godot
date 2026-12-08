@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Uusi peliprojekti"
-run/main_scene="uid://dwee5pqjnbk2x"
+run/main_scene="uid://6we1knc3pg0w"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Save="*uid://l506rxecd3bx"
 
 [display]
 

@@ -6,9 +6,7 @@
 albedo_color = Color(0.56957626, 0.06808507, 0.07023471, 1)
 
 [node name="RedBlock" unique_id=259196109 instance=ExtResource("1_n3u0n")]
-
-[node name="RigidBody3D" parent="." index="0" unique_id=1295961763]
 score = -5
 
-[node name="MeshInstance3D" parent="RigidBody3D" index="0" unique_id=1349323540]
+[node name="MeshInstance3D" parent="RigidBody3D" parent_id_path=PackedInt32Array(1295961763) index="0" unique_id=1349323540]
 surface_material_override/0 = SubResource("StandardMaterial3D_k2q0j")

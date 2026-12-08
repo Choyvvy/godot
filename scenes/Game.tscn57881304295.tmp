@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dwee5pqjnbk2x"]
 
 [ext_resource type="Script" uid="uid://lf1hx43idfsc" path="res://scripts/game_manager.gd" id="1_78awf"]
+[ext_resource type="Script" uid="uid://bym6u0s37fboy" path="res://scripts/ui.gd" id="1_400sg"]
 [ext_resource type="Script" uid="uid://nmdd3cplf4nb" path="res://scripts/camera.gd" id="1_qbsmt"]
+[ext_resource type="Texture2D" uid="uid://c6f6smbfsenke" path="res://assets/textures/sss.png" id="2_g4kob"]
 [ext_resource type="PackedScene" uid="uid://b748j6gya2rsg" path="res://scenes/ExplosiveBlock.tscn" id="4_s0nni"]
 [ext_resource type="PackedScene" uid="uid://787ls1vxaqcn" path="res://scenes/ImmovableBlock.tscn" id="5_aug50"]
 [ext_resource type="PackedScene" uid="uid://b2bk15fhh71bq" path="res://scenes/YellowBlock.tscn" id="5_kiw3p"]
@@ -14,22 +16,38 @@ font_size = 30
 [sub_resource type="LabelSettings" id="LabelSettings_twerl"]
 font_size = 30
 
+[sub_resource type="LabelSettings" id="LabelSettings_cd6cj"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_kiw3p"]
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_400sg"]
+font_size = 35
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_400sg"]
+blend_mode = 2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cd6cj"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_57cxn"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_twerl"]
 
 [node name="Root" type="Node3D" unique_id=1537768961]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1426315030]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1426315030]
+unique_name_in_owner = true
+script = ExtResource("1_400sg")
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=678541800]
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=678541800]
 unique_name_in_owner = true
 offset_right = 72.0
 offset_bottom = 25.0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_78awf")
 
-[node name="ProjectileLabel" type="Label" parent="CanvasLayer" unique_id=1095501331]
+[node name="ProjectileLabel" type="Label" parent="UI" unique_id=1095501331]
 unique_name_in_owner = true
 anchors_preset = -1
 offset_left = 2.0
@@ -39,9 +57,128 @@ offset_bottom = 646.0
 text = "Projectiles: 3"
 label_settings = SubResource("LabelSettings_twerl")
 
+[node name="TimerLabel" type="Label" parent="UI" unique_id=1989379249]
+unique_name_in_owner = true
+offset_left = 502.0
+offset_top = 2.0
+offset_right = 647.0
+offset_bottom = 47.0
+text = "Time: 60s"
+label_settings = SubResource("LabelSettings_cd6cj")
+
+[node name="GameOverLabel" type="Label" parent="UI" unique_id=1557319685]
+unique_name_in_owner = true
+visible = false
+offset_left = 319.0
+offset_top = 250.0
+offset_right = 862.0
+offset_bottom = 387.0
+text = "Game Over"
+label_settings = SubResource("LabelSettings_kiw3p")
+
+[node name="VictoryScreen" type="ColorRect" parent="UI" unique_id=889624963]
+unique_name_in_owner = true
+offset_left = 150.0
+offset_top = 75.0
+offset_right = 950.0
+offset_bottom = 575.0
+color = Color(0.22300732, 0.5059733, 0.33614552, 1)
+
+[node name="TitleLabel" type="Label" parent="UI/VictoryScreen" unique_id=52897602]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 21.0
+offset_right = 443.0
+offset_bottom = 70.0
+text = "You win!"
+label_settings = SubResource("LabelSettings_400sg")
+
+[node name="StarRoot" type="Control" parent="UI/VictoryScreen" unique_id=1489737230]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Star1" type="TextureRect" parent="UI/VictoryScreen/StarRoot" unique_id=1319004411]
+material = SubResource("CanvasItemMaterial_400sg")
+layout_mode = 0
+offset_left = 56.0
+offset_top = 145.0
+offset_right = 262.0
+offset_bottom = 342.0
+texture = ExtResource("2_g4kob")
+expand_mode = 1
+
+[node name="Star_Visible" type="TextureRect" parent="UI/VictoryScreen/StarRoot/Star1" unique_id=1672633191]
+visible = false
+material = SubResource("CanvasItemMaterial_cd6cj")
+layout_mode = 0
+offset_right = 206.0
+offset_bottom = 197.0
+texture = ExtResource("2_g4kob")
+expand_mode = 1
+
+[node name="Star2" type="TextureRect" parent="UI/VictoryScreen/StarRoot" unique_id=1342627264]
+material = SubResource("CanvasItemMaterial_400sg")
+layout_mode = 0
+offset_left = 291.0
+offset_top = 145.0
+offset_right = 497.0
+offset_bottom = 342.0
+texture = ExtResource("2_g4kob")
+expand_mode = 1
+
+[node name="Star_Visible" type="TextureRect" parent="UI/VictoryScreen/StarRoot/Star2" unique_id=502280503]
+visible = false
+material = SubResource("CanvasItemMaterial_cd6cj")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_g4kob")
+expand_mode = 1
+
+[node name="Star3" type="TextureRect" parent="UI/VictoryScreen/StarRoot" unique_id=1655950521]
+material = SubResource("CanvasItemMaterial_400sg")
+layout_mode = 0
+offset_left = 528.0
+offset_top = 145.0
+offset_right = 734.0
+offset_bottom = 342.0
+texture = ExtResource("2_g4kob")
+expand_mode = 1
+
+[node name="Star_Visible" type="TextureRect" parent="UI/VictoryScreen/StarRoot/Star3" unique_id=1887826852]
+visible = false
+material = SubResource("CanvasItemMaterial_cd6cj")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_g4kob")
+expand_mode = 1
+
+[node name="RetryButton" type="Button" parent="UI/VictoryScreen" unique_id=927086962]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 380.0
+offset_right = 300.0
+offset_bottom = 450.0
+
+[node name="MainMenuButton" type="Button" parent="UI/VictoryScreen" unique_id=711578162]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 380.0
+offset_right = 650.0
+offset_bottom = 450.0
+
 [node name="GameManager" type="Node" parent="." unique_id=90711911]
+unique_name_in_owner = true
 script = ExtResource("1_78awf")
 win_treshold = 0.5
+
+[node name="LevelTimer" type="Timer" parent="GameManager" unique_id=1626930432]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=96532398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
@@ -152,14 +289,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1)
 [node name="BlueBlock27" parent="Tower" unique_id=487456372 instance=ExtResource("7_400sg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 1)
 
-[node name="YellowBlock" parent="Tower" unique_id=44773214 instance=ExtResource("5_kiw3p")]
+[node name="YellowBlock" parent="Tower" unique_id=126241265 instance=ExtResource("5_kiw3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
 
-[node name="RedBlock" parent="Tower" unique_id=969377324 instance=ExtResource("6_400sg")]
+[node name="RedBlock" parent="Tower" unique_id=2078601299 instance=ExtResource("6_400sg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 0)
-
-[node name="ExplosiveBlock" parent="." unique_id=2050168764 instance=ExtResource("4_s0nni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027, 4, 0.034)
 
 [node name="Immovable" type="Node" parent="." unique_id=1904374216]
 
@@ -200,3 +334,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 
 [node name="ImmovableBlock9" parent="Immovable" unique_id=992685267 instance=ExtResource("5_aug50")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="ExplosiveBlock" parent="." unique_id=679142220 instance=ExtResource("4_s0nni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20664382, 4, 0.79226303)
+
+[connection signal="pressed" from="UI/VictoryScreen/RetryButton" to="UI" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="UI/VictoryScreen/MainMenuButton" to="UI" method="_on_main_menu_button_pressed"]
+[connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]
