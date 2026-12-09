@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://buntrqmayj6ve"]
 
 [ext_resource type="Script" uid="uid://bqs4mlugmihyx" path="res://scripts/block.gd" id="1_o2uw8"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_pk2ee"]
+[ext_resource type="ArrayMesh" uid="uid://dlmcvw6nj55cw" path="res://assets/models/cube.glb" id="2_uu0sk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fiih"]
 albedo_color = Color(0.23425773, 0.32046834, 0.57026076, 1)
@@ -16,7 +15,7 @@ script = ExtResource("1_o2uw8")
 mass = 10.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1349323540]
-mesh = SubResource("BoxMesh_pk2ee")
+mesh = ExtResource("2_uu0sk")
 surface_material_override/0 = SubResource("StandardMaterial3D_6fiih")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=312864261]

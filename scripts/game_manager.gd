@@ -1,17 +1,26 @@
 extends Node
 
+@onready var best_score_label: Label = %BestScoreLabel
 @onready var game_over_label: Label = %GameOverLabel
 @onready var score_label: Label = %ScoreLabel
 @onready var level_timer: Timer = $LevelTimer
 @onready var timer_label: Label = %TimerLabel
 @onready var ui: CanvasLayer = %UI
+@onready var cross_hair_control: Control = %CrossHairControl
 
 @export var level_number: int = -1
+
 var victory_reached = false
 var last_projectile = false
 const win_treshold = 0.5
+var best_score = 0 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	
+	var best_score = int(save.save_data.get("level_1_score", ""))
+	update_best_score_label()
+	
 	victory_reached = false
 	last_projectile = false;
 	level_timer.start()
@@ -22,6 +31,8 @@ func _on_level_timer_timeout() -> void:
 	finish_level()
 
 func _process(_delta: float) -> void:
+	cross_hair_control.global_position = get_viewport().get_mouse_position()
+	
 	if last_projectile:
 		return
 	if victory_reached:
@@ -56,10 +67,7 @@ func _physics_process(_delta: float) -> void:
 			
 	# set score label
 	score_label.text = "Score: " + str(current_score)
-	
-	# end game if the set percentage amount of blocks have fallen
-	#if num_blocks_fallen / total_block_amount > win_treshold:
-	#	victory(max_possible_score, current_score)
+
 
 func last_projectile_fired() -> void:
 	last_projectile = true
@@ -67,8 +75,10 @@ func last_projectile_fired() -> void:
 	level_timer.wait_time = 5.0
 	level_timer.start()
 
+
 func game_over() -> void:
 	game_over_label.visible = true
+
 
 func victory(max_possible_score: float, current_score: float) -> void:
 	if victory_reached:
@@ -76,12 +86,11 @@ func victory(max_possible_score: float, current_score: float) -> void:
 	
 	victory_reached = true
 	
-	var score_key = "level-" + str(level_number) + "-score"
-	var old_score: int = Save.get_int(score_key)
-	
-	if current_score > old_score:
-		Save.set_int(score_key, current_score)
-		Save.save_game()
+	if best_score < current_score:
+		best_score = current_score
+		save.save_data["level_1_score"] = best_score
+		save.save_game()
+		update_best_score_label()
 	
 	var score_factor : float = float(current_score) / float(max_possible_score);
 	print("Current score: ", current_score)
@@ -94,7 +103,7 @@ func victory(max_possible_score: float, current_score: float) -> void:
 	elif score_factor >= 0.5:
 		ui.show_victory_screen(1)
 	else:
-		ui.show_victory_screen(0)
+		game_over()
 
 
 func finish_level() -> void:
@@ -108,5 +117,8 @@ func finish_level() -> void:
 
 		if b.has_fallen():
 			current_score += b.score
-
 	victory(max_possible_score, current_score)
+
+
+func update_best_score_label() -> void:
+	best_score_label.text = "Best Score: " + str(best_score)

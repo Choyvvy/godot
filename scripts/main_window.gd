@@ -5,11 +5,7 @@ extends ColorRect
 
 
 func _ready() -> void:
-	top_score_label1.text = str(Save.get_int("level-1-score"))
-	top_score_label1.visible = Save.get_int("level-1-score") > 0
-		
-	top_score_label2.text = str(Save.get_int("level-2-score"))
-	top_score_label2.visible = Save.get_int("level-2-score") > 0
+	pass
 
 
 func load_level(level_num: int) -> void:

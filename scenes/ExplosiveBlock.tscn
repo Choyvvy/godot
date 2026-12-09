@@ -6,6 +6,14 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aug50"]
 albedo_color = Color(0.7874025, 0.4262719, 0.14673299, 1)
 
+[sub_resource type="SphereMesh" id="SphereMesh_7fsop"]
+
+[sub_resource type="Curve" id="Curve_57cxn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.05960262), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_em0in"]
+
 [node name="ExplosiveBlock" unique_id=259196109 instance=ExtResource("1_0wb3n")]
 script = ExtResource("2_llrru")
 explosion_radius = 5.0
@@ -18,5 +26,22 @@ max_contacts_reported = 10
 
 [node name="MeshInstance3D" parent="RigidBody3D" index="0" unique_id=1349323540]
 surface_material_override/0 = SubResource("StandardMaterial3D_aug50")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="RigidBody3D" index="2" unique_id=656113158]
+emitting = false
+amount = 35
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.11
+mesh = SubResource("SphereMesh_7fsop")
+emission_shape = 1
+emission_sphere_radius = 0.01
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+scale_amount_curve = SubResource("Curve_57cxn")
+color_ramp = SubResource("Gradient_em0in")
 
 [connection signal="body_entered" from="RigidBody3D" to="." method="_on_rigid_body_3d_body_entered"]

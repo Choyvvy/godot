@@ -13,6 +13,9 @@
 [sub_resource type="LabelSettings" id="LabelSettings_78awf"]
 font_size = 30
 
+[sub_resource type="LabelSettings" id="LabelSettings_e3sih"]
+font_size = 30
+
 [sub_resource type="LabelSettings" id="LabelSettings_twerl"]
 font_size = 30
 
@@ -36,6 +39,13 @@ blend_mode = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_twerl"]
 
+[sub_resource type="Environment" id="Environment_7fsop"]
+background_mode = 1
+background_color = Color(0.5265405, 0.66624343, 0.8720802, 1)
+fog_enabled = true
+fog_light_color = Color(0.5479037, 0.5828883, 0.63730735, 1)
+fog_sky_affect = 0.625
+
 [node name="Root" type="Node3D" unique_id=1537768961]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1426315030 node_paths=PackedStringArray("stars")]
@@ -49,6 +59,14 @@ offset_right = 72.0
 offset_bottom = 25.0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_78awf")
+
+[node name="BestScoreLabel" type="Label" parent="UI" unique_id=1690306994]
+unique_name_in_owner = true
+offset_top = 33.0
+offset_right = 185.0
+offset_bottom = 75.0
+text = "Best Score: 0"
+label_settings = SubResource("LabelSettings_e3sih")
 
 [node name="ProjectileLabel" type="Label" parent="UI" unique_id=1095501331]
 unique_name_in_owner = true
@@ -107,16 +125,16 @@ material = SubResource("CanvasItemMaterial_400sg")
 layout_mode = 0
 offset_left = 56.0
 offset_top = 145.0
-offset_right = 262.0
-offset_bottom = 342.0
+offset_right = 256.0
+offset_bottom = 345.0
 texture = ExtResource("2_2y5yt")
 expand_mode = 1
 
 [node name="Star_Visible" type="TextureRect" parent="UI/VictoryScreen/StarRoot/Star_1" unique_id=1672633191]
 material = SubResource("CanvasItemMaterial_g4kob")
 layout_mode = 0
-offset_right = 206.0
-offset_bottom = 197.0
+offset_right = 200.0
+offset_bottom = 200.0
 texture = ExtResource("2_2y5yt")
 expand_mode = 1
 
@@ -125,8 +143,8 @@ material = SubResource("CanvasItemMaterial_400sg")
 layout_mode = 0
 offset_left = 291.0
 offset_top = 145.0
-offset_right = 497.0
-offset_bottom = 342.0
+offset_right = 491.0
+offset_bottom = 345.0
 texture = ExtResource("2_2y5yt")
 expand_mode = 1
 
@@ -134,8 +152,8 @@ expand_mode = 1
 visible = false
 material = SubResource("CanvasItemMaterial_cd6cj")
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 200.0
+offset_bottom = 200.0
 texture = ExtResource("2_2y5yt")
 expand_mode = 1
 
@@ -144,8 +162,8 @@ material = SubResource("CanvasItemMaterial_400sg")
 layout_mode = 0
 offset_left = 528.0
 offset_top = 145.0
-offset_right = 734.0
-offset_bottom = 342.0
+offset_right = 728.0
+offset_bottom = 345.0
 texture = ExtResource("2_2y5yt")
 expand_mode = 1
 
@@ -153,8 +171,8 @@ expand_mode = 1
 visible = false
 material = SubResource("CanvasItemMaterial_cd6cj")
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 200.0
+offset_bottom = 200.0
 texture = ExtResource("2_2y5yt")
 expand_mode = 1
 
@@ -173,6 +191,25 @@ offset_top = 380.0
 offset_right = 650.0
 offset_bottom = 450.0
 text = "Main menu"
+
+[node name="CrossHairControl" type="Control" parent="UI" unique_id=213356608]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -87.0
+offset_top = 38.0
+offset_right = -47.0
+offset_bottom = 78.0
+
+[node name="HorizontalLine2D" type="Line2D" parent="UI/CrossHairControl" unique_id=2122758173]
+position = Vector2(0, 20)
+points = PackedVector2Array(40, 0, 0, 0)
+width = 5.0
+
+[node name="VerticalLine2D" type="Line2D" parent="UI/CrossHairControl" unique_id=1982120056]
+position = Vector2(20, 0)
+points = PackedVector2Array(0, 40, 0, 0)
+width = 5.0
 
 [node name="GameManager" type="Node" parent="." unique_id=90711911]
 unique_name_in_owner = true
@@ -207,7 +244,7 @@ transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
 mesh = SubResource("BoxMesh_twerl")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=74307205]
-transform = Transform3D(0.25700146, 0.7689727, -0.5853471, -0.30913937, 0.63928163, 0.7040965, 0.9156326, 1.6274123e-08, 0.40201604, -8.734255, 17.443617, -2.239356)
+transform = Transform3D(0.99308795, -0.012783527, -0.11667414, 0.11667415, 0.21578431, 0.96944535, 0.012783468, -0.97635734, 0.21578431, -8.734255, 3.1801672, -2.239356)
 
 [node name="Tower" type="Node" parent="." unique_id=1104455680]
 
@@ -395,8 +432,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
 [node name="ImmovableBlock9" parent="Immovable" unique_id=992685267 instance=ExtResource("8_7nomh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1)
 
-[node name="ExplosiveBlock" parent="." unique_id=679142220 instance=ExtResource("9_1s4pk")]
+[node name="MiscBlocks" type="Node" parent="." unique_id=1055038776]
+
+[node name="ExplosiveBlock" parent="MiscBlocks" unique_id=679142220 instance=ExtResource("9_1s4pk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=305652133]
+environment = SubResource("Environment_7fsop")
 
 [connection signal="pressed" from="UI/VictoryScreen/RetryButton" to="UI" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/VictoryScreen/MainMenuButton" to="UI" method="_on_main_menu_button_pressed"]

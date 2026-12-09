@@ -2,6 +2,7 @@ extends Camera3D
 
 @onready var projectile_label: Label = %ProjectileLabel
 @onready var game_manager: Node = %GameManager
+@onready var cross_hair_control: Control = %CrossHairControl
 
 @export var rotation_speed := 0.01
 @export var min_pitch := -80.0

@@ -22,4 +22,6 @@ func has_tipped_over() -> bool:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	original_y = global_position.y
-	add_to_group("tower_blocks")
+	
+	if (score > 0):
+		add_to_group("tower_blocks")
